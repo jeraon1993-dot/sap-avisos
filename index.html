@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creación de Aviso de Mantenimiento</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:20px;
+    background:#f4f4f4;
+}
+
+.contenedor{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+h1{
+    text-align:center;
+    color:#004b8d;
+}
+
+h2{
+    text-align:center;
+    color:#333;
+}
+
+img{
+    width:100%;
+    margin-top:10px;
+    margin-bottom:10px;
+    border:1px solid #ccc;
+    cursor:pointer;
+}
+
+#texto{
+    font-size:20px;
+    text-align:center;
+    margin-top:20px;
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+.botones{
+    text-align:center;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    cursor:pointer;
+}
+
+#contador{
+    text-align:center;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.barra{
+    width:100%;
+    background:#ddd;
+    border-radius:15px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.barraProgreso{
+    height:20px;
+    background:#0078d4;
+    width:0%;
+    transition:0.3s;
+}
+
+/* VISOR PANTALLA COMPLETA */
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:99999;
+    left:0;
+    top:0;
+    width:100vw;
+    height:100vh;
+    background:rgba(0,0,0,0.98);
+}
+
+#imagenGrande{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw !important;
+    height:100vh !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:contain;
+    background:#000;
+    border:none;
+    margin:0;
+    padding:0;
+}
+
+.cerrar{
+    position:fixed;
+    top:10px;
+    right:25px;
+    color:white;
+    font-size:50px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:100000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Creación de Aviso de Mantenimiento</h1>
+
+<div class="barra">
+    <div class="barraProgreso" id="barra"></div>
+</div>
+
+<h2 id="titulo"></h2>
+
+<img id="imagen" onclick="abrirImagen(this.src)">
+
+<img id="imagen2"
+     style="display:none;"
+     onclick="abrirImagen(this.src)">
+
+<p id="texto"></p>
+
+<div class="botones">
+    <button id="btnAnterior" onclick="anterior()">⬅ Anterior</button>
+    <button onclick="siguiente()">Siguiente ➡</button>
+</div>
+
+<div id="contador"></div>
+
+</div>
+
+<div id="visor" class="modal" onclick="cerrarImagen()">
+    <span class="cerrar">&times;</span>
+    <img id="imagenGrande">
+</div>
+
+<script>
+
+const pasos = [
+
+{
+titulo:"Inicio del Proceso",
+imagen:"imagenes/inicio.jpg",
+descripcion:"Bienvenido al procedimiento de creación de aviso de mantenimiento. Presione Siguiente para comenzar."
+},
+
+{
+titulo:"Ingresar a SAP Logon",
+imagen:"imagenes/paso1.jpg",
+descripcion:"Seleccione SA ECC y luego la primera opción de producción. (Para el turno D el nombre es CLTURNOD y la clave es Ball@2020)."
+},
+
+{
+titulo:"Ingresar transacción IW21",
+imagen:"imagenes/paso2.jpg",
+descripcion:"Ingrese la transacción IW21 para crear un aviso de mantenimiento."
+},
+
+{
+titulo:"Ingresar clase de aviso (Z3)",
+imagen:"imagenes/paso3.jpg",
+descripcion:"Seleccione la clase de aviso Z3 para continuar con la creación del aviso."
+},
+
+{
+titulo:"Ingresar título y descripción",
+imagen:"imagenes/paso4.jpg",
+descripcion:"Ingrese un título y una descripción breve de la falla."
+},
+
+{
+titulo:"Presionar los cuadrados para seleccionar equipo",
+imagen:"imagenes/paso5.jpg",
+descripcion:"Presione los cuadrados indicados para seleccionar el equipo correspondiente."
+},
+
+{
+titulo:"Ingresar CLSA",
+imagen:"imagenes/paso6.jpg",
+descripcion:"Escriba CLSA y luego presione el ícono del reloj ubicado en la parte superior."
+},
+
+{
+titulo:"Seleccionar máquina",
+imagen:"imagenes/paso7.jpg",
+descripcion:"Seleccione la máquina utilizando las flechas según línea y área (Front o Back)."
+},
+
+{
+titulo:"Seleccionar codificación de falla",
+imagen:"imagenes/paso8.jpg",
+imagen2:"imagenes/paso81.jpg",
+descripcion:"Seleccione el catálogo de mantenimiento y luego la codificación de falla correspondiente."
+},
+
+{
+titulo:"Ingresar puesto de trabajo responsable, autor del aviso y criticidad",
+imagen:"imagenes/paso9.jpg",
+descripcion:"Complete el puesto de trabajo responsable, el autor del aviso y la criticidad correspondiente."
+},
+
+{
+titulo:"Presionar Guardar",
+imagen:"imagenes/paso10.jpg",
+descripcion:"Presione el botón Guardar para registrar y finalizar el aviso de mantenimiento."
+},
+
+{
+titulo:"Fin del Proceso",
+imagen:"imagenes/fin.jpg",
+descripcion:"El aviso de mantenimiento ha sido creado correctamente. Fin del proceso."
+}
+
+];
+
+let pasoActual = 0;
+
+function mostrarPaso(){
+
+    document.getElementById("titulo").textContent =
+    pasos[pasoActual].titulo;
+
+    document.getElementById("imagen").src =
+    pasos[pasoActual].imagen;
+
+    document.getElementById("texto").textContent =
+    pasos[pasoActual].descripcion;
+
+    document.getElementById("contador").textContent =
+    "Paso " + (pasoActual + 1) + " de " + pasos.length;
+
+    let porcentaje =
+    ((pasoActual + 1) / pasos.length) * 100;
+
+    document.getElementById("barra").style.width =
+    porcentaje + "%";
+
+    if(pasoActual === 0){
+        document.getElementById("btnAnterior").style.display = "none";
+    }else{
+        document.getElementById("btnAnterior").style.display = "inline-block";
+    }
+
+    if(pasos[pasoActual].imagen2){
+
+        document.getElementById("imagen2").src =
+        pasos[pasoActual].imagen2;
+
+        document.getElementById("imagen2").style.display =
+        "block";
+
+    }else{
+
+        document.getElementById("imagen2").style.display =
+        "none";
+    }
+}
+
+function siguiente(){
+
+    if(pasoActual < pasos.length - 1){
+
+        pasoActual++;
+        mostrarPaso();
+
+    }
+}
+
+function anterior(){
+
+    if(pasoActual > 0){
+
+        pasoActual--;
+        mostrarPaso();
+
+    }
+}
+
+function abrirImagen(src){
+
+    document.getElementById("imagenGrande").src = src;
+
+    document.getElementById("visor").style.display =
+    "block";
+}
+
+function cerrarImagen(){
+
+    document.getElementById("visor").style.display =
+    "none";
+}
+
+document.addEventListener("keydown", function(e){
+
+    if(e.key === "Escape"){
+
+        cerrarImagen();
+
+    }
+
+});
+
+mostrarPaso();
+
+</script>
+
+</body>
+</html>
