@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portal de Procedimientos SAP</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:#f0f3f7;
+    color:#263445;
+}
+
+/* ENCABEZADO */
+
+.encabezado{
+    background:linear-gradient(135deg,#003366,#0065a8);
+    color:white;
+    padding:35px 25px;
+    text-align:center;
+}
+
+.logo{
+    font-size:42px;
+    font-weight:bold;
+    font-style:italic;
+    margin-bottom:15px;
+}
+
+.encabezado h1{
+    font-size:26px;
+    margin:10px 0;
+}
+
+.encabezado p{
+    font-size:15px;
+    color:#dce8f5;
+    margin:8px 0;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.contenedor{
+    max-width:850px;
+    margin:auto;
+    padding:25px 18px;
+}
+
+.introduccion{
+    margin-bottom:25px;
+}
+
+.introduccion h2{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.introduccion p{
+    color:#687586;
+    line-height:1.5;
+}
+
+/* TARJETAS DE PROCEDIMIENTOS */
+
+.tarjeta{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:white;
+    padding:22px;
+    margin-bottom:16px;
+    border:1px solid #dce3eb;
+    border-radius:12px;
+    text-decoration:none;
+    color:#263445;
+    box-shadow:0 3px 8px rgba(0,0,0,0.05);
+    transition:0.2s;
+}
+
+.tarjeta:hover{
+    border-color:#0078d4;
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,0,0,0.10);
+}
+
+.icono{
+    width:60px;
+    height:60px;
+    flex-shrink:0;
+    background:#eaf2fb;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+}
+
+.informacion{
+    flex:1;
+}
+
+.informacion h3{
+    font-size:18px;
+    margin:0 0 8px;
+}
+
+.informacion p{
+    font-size:14px;
+    color:#687586;
+    line-height:1.5;
+    margin:0 0 10px;
+}
+
+.disponible{
+    color:#16803c;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.flecha{
+    color:#004b8d;
+    font-size:28px;
+}
+
+/* PIE DE PÁGINA */
+
+footer{
+    text-align:center;
+    color:#7b8794;
+    font-size:12px;
+    padding:25px 15px;
+    line-height:1.8;
+}
+
+.autor{
+    color:#004b8d;
+    font-weight:bold;
+}
+
+/* ADAPTACIÓN PARA CELULAR */
+
+@media(max-width:600px){
+
+    .encabezado h1{
+        font-size:22px;
+    }
+
+    .tarjeta{
+        padding:16px;
+        gap:12px;
+    }
+
+    .icono{
+        width:48px;
+        height:48px;
+        font-size:25px;
+    }
+
+    .informacion h3{
+        font-size:16px;
+    }
+
+    .informacion p{
+        font-size:13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header class="encabezado">
+
+    <div class="logo">Ball</div>
+
+    <h1>Portal de Procedimientos SAP</h1>
+
+    <p>Departamento de Mantenimiento</p>
+
+    <p>Planta Santiago</p>
+
+</header>
+
+<!-- MENÚ PRINCIPAL -->
+
+<main class="contenedor">
+
+    <div class="introduccion">
+
+        <h2>¿Qué procedimiento necesitas realizar?</h2>
+
+        <p>Selecciona una opción para acceder a su guía paso a paso.</p>
+
+    </div>
+
+    <!-- CREACIÓN DE AVISOS -->
+
+    <a href="avisos.html" class="tarjeta">
+
+        <div class="icono">📋</div>
+
+        <div class="informacion">
+
+            <h3>Creación de avisos de mantenimiento</h3>
+
+            <p>Generación de avisos de fallas mediante SAP.</p>
+
+            <span class="disponible">
+                ● Disponible | IW21
+            </span>
+
+        </div>
+
+        <div class="flecha">›</div>
+
+    </a>
+
+    <!-- DESCARGA DE REPUESTOS -->
+
+    <a href="repuestos.html" class="tarjeta">
+
+        <div class="icono">📦</div>
+
+        <div class="informacion">
+
+            <h3>Descarga de repuestos</h3>
+
+            <p>Creación de órdenes de trabajo y generación de vales para el retiro de materiales y repuestos.</p>
+
+            <span class="disponible">
+                ● Disponible | IW22
+            </span>
+
+        </div>
+
+        <div class="flecha">›</div>
+
+    </a>
+
+    <!-- BÚSQUEDA DE REPUESTOS -->
+
+    <a href="busqueda.html" class="tarjeta">
+
+        <div class="icono">🔍</div>
+
+        <div class="informacion">
+
+            <h3>Búsqueda de repuestos</h3>
+
+            <p>Identificación de códigos SAP, consulta de stock y almacén de materiales y repuestos.</p>
+
+            <span class="disponible">
+                ● Disponible | MMBE
+            </span>
+
+        </div>
+
+        <div class="flecha">›</div>
+
+    </a>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    Departamento de Mantenimiento<br>
+
+    Digitalización y estandarización de procedimientos<br>
+
+    <span class="autor">
+        Desarrollado por Jerson González
+    </span><br>
+
+    Versión 1.0 | 2026
+
+</footer>
+
+</body>
+
+</html>

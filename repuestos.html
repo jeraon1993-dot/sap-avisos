@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Descarga de Repuestos SAP</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:#f0f3f7;
+    color:#263445;
+}
+
+/* ENCABEZADO */
+
+.encabezado{
+    background:linear-gradient(135deg,#003366,#0065a8);
+    color:white;
+    padding:25px 20px;
+}
+
+.encabezadoInterior{
+    max-width:900px;
+    margin:auto;
+}
+
+.encabezadoSuperior{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    font-size:36px;
+    font-weight:bold;
+    font-style:italic;
+}
+
+.volverMenu{
+    color:white;
+    border:1px solid rgba(255,255,255,0.6);
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.volverMenu:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.encabezado h1{
+    font-size:26px;
+    margin:20px 0 10px;
+}
+
+.encabezado p{
+    color:#dce8f5;
+    font-size:14px;
+    margin:5px 0;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor{
+    max-width:900px;
+    margin:25px auto;
+    padding:25px;
+    background:white;
+    border-radius:14px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.06);
+}
+
+/* BARRA DE PROGRESO */
+
+.informacionProgreso{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+#porcentaje{
+    color:#0078d4;
+}
+
+.barra{
+    width:100%;
+    height:9px;
+    background:#dce4ed;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.barraProgreso{
+    height:100%;
+    background:linear-gradient(90deg,#004b8d,#0099e5);
+    width:0%;
+    border-radius:20px;
+    transition:width 0.3s;
+}
+
+/* TÍTULO DEL PASO */
+
+h2{
+    text-align:center;
+    color:#263445;
+    font-size:23px;
+    line-height:1.4;
+    margin:25px 0 20px;
+}
+
+/* IMÁGENES */
+
+.captura{
+    display:block;
+    width:100%;
+    height:auto;
+    margin:10px 0;
+    border:1px solid #dce3eb;
+    border-radius:8px;
+    cursor:zoom-in;
+}
+
+.ayudaImagen{
+    text-align:center;
+    color:#87919e;
+    font-size:12px;
+    margin:12px 0 20px;
+}
+
+/* INSTRUCCIONES */
+
+.instrucciones{
+    background:#eef5fc;
+    border-left:4px solid #0078d4;
+    border-radius:8px;
+    padding:18px;
+    margin:20px 0;
+}
+
+.instrucciones h3{
+    color:#004b8d;
+    font-size:15px;
+    margin:0 0 10px;
+}
+
+#texto{
+    font-size:18px;
+    line-height:1.6;
+    margin:0;
+    white-space:pre-line;
+}
+
+/* BOTONES */
+
+.botones{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    margin-top:25px;
+}
+
+button{
+    flex:1;
+    padding:15px 12px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+#btnAnterior{
+    background:white;
+    color:#004b8d;
+    border:1px solid #004b8d;
+}
+
+#btnAnterior:hover{
+    background:#eaf2fb;
+}
+
+#btnSiguiente{
+    background:#004b8d;
+    color:white;
+    border:1px solid #004b8d;
+}
+
+#btnSiguiente:hover{
+    background:#003366;
+}
+
+#btnSiguiente.finalizar{
+    background:#16803c;
+    border-color:#16803c;
+}
+
+#btnSiguiente.finalizar:hover{
+    background:#12652f;
+}
+
+/* PIE DE PÁGINA */
+
+footer{
+    text-align:center;
+    color:#87919e;
+    font-size:12px;
+    line-height:1.8;
+    padding:15px 20px 25px;
+}
+
+.autor{
+    color:#004b8d;
+    font-weight:bold;
+}
+
+/* VISOR PANTALLA COMPLETA */
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:99999;
+    left:0;
+    top:0;
+    width:100vw;
+    height:100vh;
+    background:rgba(0,0,0,0.98);
+}
+
+#imagenGrande{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw !important;
+    height:100vh !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:contain;
+    background:#000;
+    border:none;
+    margin:0;
+    padding:0;
+}
+
+.cerrar{
+    position:fixed;
+    top:10px;
+    right:25px;
+    color:white;
+    font-size:50px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:100000;
+}
+
+/* ADAPTACIÓN PARA CELULAR */
+
+@media(max-width:600px){
+
+    .encabezado{
+        padding:20px 16px;
+    }
+
+    .logo{
+        font-size:30px;
+    }
+
+    .encabezado h1{
+        font-size:21px;
+    }
+
+    .volverMenu{
+        font-size:12px;
+        padding:10px;
+    }
+
+    .contenedor{
+        margin:15px 10px;
+        padding:16px;
+    }
+
+    h2{
+        font-size:20px;
+    }
+
+    #texto{
+        font-size:16px;
+    }
+
+    .instrucciones{
+        padding:15px;
+    }
+
+    button{
+        font-size:14px;
+        padding:14px 8px;
+    }
+
+    .botones{
+        gap:10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header class="encabezado">
+
+    <div class="encabezadoInterior">
+
+        <div class="encabezadoSuperior">
+
+            <div class="logo">Ball</div>
+
+            <a href="index.html" class="volverMenu">
+                ⌂ Menú principal
+            </a>
+
+        </div>
+
+        <h1>Descarga de Repuestos</h1>
+
+        <p>Departamento de Mantenimiento</p>
+
+        <p>Transacción SAP IW22</p>
+
+    </div>
+
+</header>
+
+<!-- CONTENIDO PRINCIPAL -->
+
+<main class="contenedor">
+
+    <div class="informacionProgreso">
+
+        <span id="contador"></span>
+
+        <span id="porcentaje"></span>
+
+    </div>
+
+    <div class="barra">
+
+        <div class="barraProgreso" id="barra"></div>
+
+    </div>
+
+    <h2 id="titulo"></h2>
+
+    <!-- IMÁGENES DEL PROCEDIMIENTO -->
+
+    <img id="imagen"
+         class="captura"
+         alt="Captura del procedimiento SAP"
+         style="display:none;"
+         onclick="abrirImagen(this.src)">
+
+    <img id="imagen2"
+         class="captura"
+         alt="Captura complementaria del procedimiento"
+         style="display:none;"
+         onclick="abrirImagen(this.src)">
+
+    <p class="ayudaImagen" id="ayudaImagen"
+       style="display:none;">
+        🔍 Presione la imagen para ampliar
+    </p>
+
+    <!-- INSTRUCCIONES -->
+
+    <div class="instrucciones">
+
+        <h3>ⓘ INSTRUCCIONES</h3>
+
+        <p id="texto"></p>
+
+    </div>
+
+    <!-- NAVEGACIÓN -->
+
+    <div class="botones">
+
+        <button id="btnAnterior" onclick="anterior()">
+            ← Anterior
+        </button>
+
+        <button id="btnSiguiente" onclick="siguiente()">
+            Siguiente →
+        </button>
+
+    </div>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    Departamento de Mantenimiento<br>
+
+    Digitalización y estandarización de procedimientos<br>
+
+    <span class="autor">
+        Desarrollado por Jerson González
+    </span><br>
+
+    Versión 1.0 | 2026
+
+</footer>
+
+<!-- VISOR DE IMÁGENES -->
+
+<div id="visor" class="modal" onclick="cerrarImagen()">
+
+    <span class="cerrar">&times;</span>
+
+    <img id="imagenGrande" alt="Imagen ampliada">
+
+</div>
+
+<script>
+
+const pasos = [
+
+{
+titulo:"Inicio del Proceso",
+
+descripcion:"Bienvenido al procedimiento de descarga de repuestos mediante SAP.\n\nAntes de comenzar, debe contar con un número de aviso de mantenimiento y los códigos SAP de los repuestos que necesita retirar.\n\nPresione Siguiente para comenzar."
+},
+
+{
+titulo:"Ingresar transacción IW22",
+
+imagen:"imagenes/repuestos/paso1.jpg",
+
+descripcion:"Una vez obtenido el número de aviso de mantenimiento, ingrese a la transacción IW22 (Modificar aviso SAP)."
+},
+
+{
+titulo:"Ingresar número de aviso SAP",
+
+imagen:"imagenes/repuestos/paso2.jpg",
+
+descripcion:"Ingrese el número de aviso de mantenimiento correspondiente y presione Enter para acceder a su información."
+},
+
+{
+titulo:"Crear orden de trabajo",
+
+imagen:"imagenes/repuestos/paso3.jpg",
+
+descripcion:"Una vez dentro del aviso SAP, presione el ícono ubicado junto al campo Orden para crear una orden de trabajo.\n\nAcepte la ventana emergente que muestra la información del aviso."
+},
+
+{
+titulo:"Ingresar clase de actividad de mantenimiento",
+
+imagen:"imagenes/repuestos/paso4.jpg",
+
+descripcion:"Dentro de la orden de trabajo, seleccione la pestaña Componentes.\n\nSAP solicitará ingresar la clase de actividad de mantenimiento. Ingrese el código 010 y continúe."
+},
+
+{
+titulo:"Ingresar códigos y cantidades de repuestos",
+
+imagen:"imagenes/repuestos/paso5.jpg",
+
+descripcion:"En la pestaña Componentes, ingrese los códigos SAP de los repuestos que necesita retirar.\n\nEn la columna Cantidad necesaria, indique la cantidad correspondiente a cada repuesto.\n\nVerifique que los códigos y las cantidades ingresadas sean correctos."
+},
+
+{
+titulo:"Liberar orden de trabajo",
+
+imagen:"imagenes/repuestos/paso6.jpg",
+
+descripcion:"Una vez ingresados todos los repuestos y sus cantidades, presione el ícono de la bandera para liberar la orden de trabajo.\n\nAcepte la ventana emergente para continuar."
+},
+
+{
+titulo:"Seleccionar impresión de orden",
+
+imagen:"imagenes/repuestos/paso7.jpg",
+
+descripcion:"Una vez liberada la orden de trabajo, seleccione la siguiente ruta en el menú superior:\n\nOrden → Imprimir → Orden.\n\nTambién puede realizar esta acción utilizando el atajo de teclado Ctrl + Shift + F11."
+},
+
+{
+titulo:"Configurar e imprimir vale de materiales",
+
+imagen:"imagenes/repuestos/paso8.jpg",
+
+descripcion:"En la ventana de selección de documentos de trabajo, realice las siguientes acciones:\n\n1. Seleccione la casilla 2020 (Vale de toma de material).\n\n2. Deseleccione la casilla Z002 (Impresión orden correctiva).\n\n3. Verifique que la configuración coincida con la imagen.\n\n4. Presione Impr./Enviar fax para enviar el documento a impresión."
+},
+
+{
+titulo:"Finalizar procedimiento",
+
+descripcion:"Verifique que el vale de toma de material se haya generado correctamente.\n\nCon el vale correspondiente podrá continuar con el retiro de los repuestos solicitados.\n\nPresione Finalizar para regresar al menú principal."
+}
+
+];
+
+let pasoActual = 0;
+
+/* MOSTRAR PASO */
+
+function mostrarPaso(){
+
+    const paso = pasos[pasoActual];
+
+    document.getElementById("titulo").textContent =
+    paso.titulo;
+
+    document.getElementById("texto").textContent =
+    paso.descripcion;
+
+    document.getElementById("contador").textContent =
+    "Paso " + (pasoActual + 1) + " de " + pasos.length;
+
+    let porcentaje =
+    ((pasoActual + 1) / pasos.length) * 100;
+
+    document.getElementById("barra").style.width =
+    porcentaje + "%";
+
+    document.getElementById("porcentaje").textContent =
+    Math.round(porcentaje) + "%";
+
+    /* PRIMERA IMAGEN */
+
+    const imagen = document.getElementById("imagen");
+
+    if(paso.imagen){
+
+        imagen.src = paso.imagen;
+
+        imagen.style.display = "block";
+
+    }else{
+
+        imagen.style.display = "none";
+
+        imagen.removeAttribute("src");
+
+    }
+
+    /* SEGUNDA IMAGEN */
+
+    const imagen2 = document.getElementById("imagen2");
+
+    if(paso.imagen2){
+
+        imagen2.src = paso.imagen2;
+
+        imagen2.style.display = "block";
+
+    }else{
+
+        imagen2.style.display = "none";
+
+        imagen2.removeAttribute("src");
+
+    }
+
+    /* MOSTRAR AYUDA SOLO SI EXISTEN IMÁGENES */
+
+    document.getElementById("ayudaImagen").style.display =
+    (paso.imagen || paso.imagen2) ? "block" : "none";
+
+    /* BOTÓN ANTERIOR */
+
+    document.getElementById("btnAnterior").style.display =
+    pasoActual === 0 ? "none" : "block";
+
+    /* BOTÓN SIGUIENTE O FINALIZAR */
+
+    const btnSiguiente =
+    document.getElementById("btnSiguiente");
+
+    if(pasoActual === pasos.length - 1){
+
+        btnSiguiente.textContent = "Finalizar ✓";
+
+        btnSiguiente.classList.add("finalizar");
+
+    }else{
+
+        btnSiguiente.textContent = "Siguiente →";
+
+        btnSiguiente.classList.remove("finalizar");
+
+    }
+
+}
+
+/* SIGUIENTE PASO */
+
+function siguiente(){
+
+    if(pasoActual < pasos.length - 1){
+
+        pasoActual++;
+
+        mostrarPaso();
+
+        subirPantalla();
+
+    }else{
+
+        window.location.href = "index.html";
+
+    }
+
+}
+
+/* PASO ANTERIOR */
+
+function anterior(){
+
+    if(pasoActual > 0){
+
+        pasoActual--;
+
+        mostrarPaso();
+
+        subirPantalla();
+
+    }
+
+}
+
+/* REGRESAR ARRIBA AL CAMBIAR DE PASO */
+
+function subirPantalla(){
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+/* AMPLIAR IMAGEN */
+
+function abrirImagen(src){
+
+    document.getElementById("imagenGrande").src = src;
+
+    document.getElementById("visor").style.display =
+    "block";
+
+}
+
+/* CERRAR IMAGEN */
+
+function cerrarImagen(){
+
+    document.getElementById("visor").style.display =
+    "none";
+
+}
+
+/* CERRAR VISOR CON ESCAPE */
+
+document.addEventListener("keydown", function(e){
+
+    if(e.key === "Escape"){
+
+        cerrarImagen();
+
+    }
+
+});
+
+mostrarPaso();
+
+</script>
+
+</body>
+
+</html>
